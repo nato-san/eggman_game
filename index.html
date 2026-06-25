@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>完全！感染！Eggman！</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="cabinet" aria-label="完全！感染！Eggman！">
+        <div class="marquee">
+          <span>完全！感染！Eggman！</span>
+        </div>
+
+        <div class="screen-wrap">
+          <canvas id="gameCanvas" width="390" height="700" aria-label="Eggman感染シューティング"></canvas>
+
+          <div class="hud">
+            <div>TIME: <strong id="timeText">60</strong></div>
+            <div>INFECTED: <strong id="scoreText">0</strong></div>
+          </div>
+          <button id="backButton" class="back-button" hidden>戻る</button>
+
+          <div id="hitText" class="hit-text" hidden>MAYO UMEEEE！</div>
+
+          <div id="startOverlay" class="overlay">
+            <div class="panel start-panel">
+              <h1>完全！感染！Eggman！</h1>
+              <p>
+                大好物のマヨの誘惑に負けず、<br />
+                人間をEggman化せよ！
+              </p>
+              <p class="rule-text">
+                １分間でたくさんの人間を感染させろ！<br />
+                大好物のマヨに当たると動きが０.７秒停止するよ。
+              </p>
+              <button id="startButton" class="primary-button">プレイ</button>
+              <button id="musicButton" class="secondary-button" aria-pressed="true">音楽: ON</button>
+            </div>
+          </div>
+
+          <div id="resultOverlay" class="overlay" hidden>
+            <div class="panel result-panel">
+              <h2>完全！感染！Eggman！</h2>
+              <p class="result-label">RESULT</p>
+              <img class="result-image" src="./assets/result-eggman.png" alt="マヨネーズを摂取したEggman" />
+              <dl>
+                <div>
+                  <dt>感染人数</dt>
+                  <dd><span id="finalScore">0</span></dd>
+                </div>
+                <div>
+                  <dt>マヨネーズ摂取量</dt>
+                  <dd><span id="mayoIntakeText">0本</span></dd>
+                </div>
+                <div>
+                  <dt>ランク</dt>
+                  <dd id="rankText">ただのひよこ</dd>
+                </div>
+              </dl>
+              <button id="retryButton" class="primary-button">もう一度感染する</button>
+              <button id="shareButton" class="secondary-button">📢 感染結果を拡散</button>
+              <p id="shareStatus" class="share-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobileControls" class="mobile-controls" aria-label="スマホ操作" hidden>
+          <button id="leftButton" class="move-button" aria-label="左へ移動">◀</button>
+          <button id="shootButton" class="shoot-button">SHOOT</button>
+          <button id="rightButton" class="move-button" aria-label="右へ移動">▶</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
