@@ -167,6 +167,21 @@ canvas {
   margin-bottom: 10px;
 }
 
+.start-eggmans {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 2px;
+  margin: 4px 0 10px;
+}
+
+.start-eggmans img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
 .result-label {
   font-size: 18px;
   font-weight: 900;
