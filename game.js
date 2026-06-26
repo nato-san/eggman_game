@@ -381,6 +381,13 @@
     return "完全体Eggman";
   }
 
+  function getShareUrl() {
+    const url = new URL(window.location.href);
+    url.hash = "";
+    url.search = "";
+    return url.toString();
+  }
+
   function draw() {
     drawBackground();
     state.humans.forEach(drawHuman);
@@ -615,19 +622,21 @@
   });
   retryButton.addEventListener("click", resetGame);
   shareButton.addEventListener("click", async () => {
+    const appUrl = getShareUrl();
     const text = `私は${state.score}人をEggman化しました。\n\nもう誰にも止められません。\nマヨネーズでも無理です。\n\n⚠ Eggman Virus detected.\n\n#完全感染Eggman`;
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(appUrl)}`;
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "完全！感染！Eggman！", text });
-        shareStatus.textContent = "共有しました。";
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        shareStatus.textContent = "結果をコピーしました。";
-      } else {
-        shareStatus.textContent = text;
-      }
+      const tweetWindow = window.open(tweetUrl, "_blank", "noopener,noreferrer");
+      if (!tweetWindow) window.location.href = tweetUrl;
+      shareStatus.textContent = "Xの投稿画面を開きました。";
     } catch (error) {
-      shareStatus.textContent = "共有をキャンセルしました。";
+      const fallbackText = `${text}\n\n${appUrl}`;
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(fallbackText);
+        shareStatus.textContent = "投稿文とURLをコピーしました。";
+      } else {
+        shareStatus.textContent = fallbackText;
+      }
     }
   });
 
