@@ -188,22 +188,36 @@ canvas {
   letter-spacing: 0;
 }
 
+.result-panel {
+  padding: 10px;
+}
+
+.result-panel h2 {
+  margin-bottom: 4px;
+  font-size: 19px;
+}
+
+.result-panel .result-label {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
 .result-image {
   display: block;
-  width: min(100%, 210px);
+  width: min(100%, 132px);
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
-  margin: 8px auto 12px;
-  border: 3px solid #5d4714;
+  margin: 4px auto 6px;
+  border: 2px solid #5d4714;
   image-rendering: pixelated;
   background: #090806;
 }
 
 dl {
   display: grid;
-  gap: 8px;
-  margin: 14px 0 16px;
+  gap: 5px;
+  margin: 8px 0 8px;
 }
 
 dl div {
@@ -211,9 +225,27 @@ dl div {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 8px;
+  padding: 5px 7px;
   border: 2px solid #5d4714;
   background: #090806;
+}
+
+.result-panel dl {
+  font-size: 12px;
+}
+
+.result-panel .primary-button,
+.result-panel .secondary-button {
+  min-height: 34px;
+  margin-top: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.result-panel .share-status {
+  min-height: 14px;
+  margin-top: 5px;
+  font-size: 10px;
 }
 
 dt {

@@ -15,6 +15,7 @@
   const finalScore = document.getElementById("finalScore");
   const mayoIntakeText = document.getElementById("mayoIntakeText");
   const rankText = document.getElementById("rankText");
+  const diagnosisText = document.getElementById("diagnosisText");
   const shareStatus = document.getElementById("shareStatus");
   const mobileControls = document.getElementById("mobileControls");
   const leftButton = document.getElementById("leftButton");
@@ -370,6 +371,7 @@
     finalScore.textContent = state.score;
     mayoIntakeText.textContent = `${state.mayoHits}本`;
     rankText.textContent = getRank(state.score);
+    diagnosisText.textContent = getDiagnosis(state.score, state.mayoHits);
     resultOverlay.hidden = false;
   }
 
@@ -379,6 +381,14 @@
     if (score <= 40) return "感染Eggman";
     if (score <= 60) return "危険Eggman";
     return "完全体Eggman";
+  }
+
+  function getDiagnosis(infected, mayo) {
+    if (infected >= 61 && infected >= mayo * 4) return "完全体Eggman";
+    if (infected >= 41 && infected >= mayo * 2) return "危険Eggman";
+    if (infected > mayo * 2) return "感染Eggman";
+    if (infected >= mayo) return "マヨに揺れるEggman";
+    return "ただのマヨラー";
   }
 
   function getShareUrl() {
@@ -623,7 +633,8 @@
   retryButton.addEventListener("click", resetGame);
   shareButton.addEventListener("click", async () => {
     const appUrl = getShareUrl();
-    const text = `私は${state.score}人をEggman化しました。\n\nもう誰にも止められません。\nマヨネーズでも無理です。\n\n⚠ Eggman Virus detected.\n\n#完全感染Eggman`;
+    const diagnosis = getDiagnosis(state.score, state.mayoHits);
+    const text = `私は${state.score}人をEggman化しました。\nマヨネーズ摂取量: ${state.mayoHits}本\n\n診断: ${diagnosis}\n\nもう誰にも止められません。\nたぶんマヨネーズにも止められません。\n\n⚠ Eggman Virus detected.\n\n#完全感染Eggman`;
     const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(appUrl)}`;
     try {
       const tweetWindow = window.open(tweetUrl, "_blank", "noopener,noreferrer");
