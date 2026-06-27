@@ -391,6 +391,13 @@
     return "ただのマヨラー";
   }
 
+  function getSharePhrase(diagnosis) {
+    if (diagnosis === "ただのマヨラー") {
+      return "マヨネーズの誘惑に弱すぎました。\n感染よりマヨ摂取を優先してしまう未熟なEggmanです。";
+    }
+    return "もう誰にも止められません。\nたぶんマヨネーズにも止められません。";
+  }
+
   function getShareUrl() {
     const url = new URL(window.location.href);
     url.hash = "";
@@ -634,7 +641,8 @@
   shareButton.addEventListener("click", async () => {
     const appUrl = getShareUrl();
     const diagnosis = getDiagnosis(state.score, state.mayoHits);
-    const text = `私は${state.score}人をEggman化しました。\nマヨネーズ摂取量: ${state.mayoHits}本\n\n診断: ${diagnosis}\n\nもう誰にも止められません。\nたぶんマヨネーズにも止められません。\n\n⚠ Eggman Virus detected.\n\n#完全感染Eggman`;
+    const phrase = getSharePhrase(diagnosis);
+    const text = `私は${state.score}人をEggman化しました。\nマヨネーズ摂取量: ${state.mayoHits}本\n\n診断: ${diagnosis}\n\n${phrase}\n\n⚠ Eggman Virus detected.\n\n#完全感染Eggman`;
     const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(appUrl)}`;
     try {
       const tweetWindow = window.open(tweetUrl, "_blank", "noopener,noreferrer");
